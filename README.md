@@ -70,7 +70,18 @@ kubectl rollout status deployment/gateway deployment/security deployment/licensi
 - Gateway: http://localhost:30400/
 - Health: http://localhost:30400/health
 
-### 5. Limpiar la pila
+### 5. Probar los microservicios
+
+Como la mayoría de los microservicios exponen Swagger, esta es la forma recomendada de validar su funcionamiento una vez levantados en Kubernetes:
+
+- Security: http://localhost:8000/docs
+- Licensing: http://localhost:3001/api/docs
+- CRM: http://localhost:8003/swagger/index.html
+- Gateway: http://localhost:30400/docs
+
+> Si Swagger no está disponible en un servicio concreto, se puede validar con su health endpoint o con la ruta correspondiente del gateway.
+
+### 6. Limpiar la pila
 
 ```powershell
 kubectl delete namespace businessapp

@@ -28,9 +28,55 @@ BusinessApp/
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) 24+
 - [Docker Compose](https://docs.docker.com/compose/) v2
+- [kubectl](https://kubernetes.io/docs/tasks/tools/) con acceso al cluster de Docker Desktop
 - Node.js 20+ (desarrollo local sin Docker)
 - Python 3.11+ (desarrollo local sin Docker)
 - Flutter 3.x (app móvil)
+
+---
+
+## Levantar con Kubernetes (recomendado para prueba local)
+
+### 1. Verificar que Docker Desktop y Kubernetes estén activos
+
+```powershell
+kubectl cluster-info
+kubectl get nodes
+```
+
+### 2. Aplicar los manifests
+
+```powershell
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/postgres.yaml
+kubectl apply -f k8s/redis.yaml
+kubectl apply -f k8s/security.yaml
+kubectl apply -f k8s/licensing.yaml
+kubectl apply -f k8s/crm.yaml
+kubectl apply -f k8s/openai.yaml
+kubectl apply -f k8s/gateway.yaml
+```
+
+### 3. Verificar estado
+
+```powershell
+kubectl get pods -n businessapp
+kubectl get svc -n businessapp
+kubectl rollout status deployment/gateway deployment/security deployment/licensing deployment/crm deployment/openai -n businessapp --timeout=300s
+```
+
+### 4. Acceso local
+
+- Gateway: http://localhost:30400/
+- Health: http://localhost:30400/health
+
+### 5. Limpiar la pila
+
+```powershell
+kubectl delete namespace businessapp
+```
+
+> Una guía adicional está disponible en [Levantar-Kubernetes.md](Levantar-Kubernetes.md).
 
 ---
 
